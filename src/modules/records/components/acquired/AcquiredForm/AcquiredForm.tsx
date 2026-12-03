@@ -59,7 +59,8 @@ export function AcquiredForm({ recordId, patientId }: AcquiredFormProps) {
       }
 
       setRecord(data);
-      reset(recordToFormValues<RecordAdquiridaForm>(data, acquiredSections));
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      recordToFormValues<RecordAdquiridaForm>(data, acquiredSections as any);
     } catch (error) {
       console.error("Erro ao carregar ficha adquirida:", error);
       setLoadError(error instanceof Error && error.message ? error.message : "Não foi possível carregar a ficha.");

@@ -33,10 +33,9 @@ export function PatientRecordsList({ records }: PatientRecordsListProps) {
 
             return (
               <RecordCard 
-                key={record.id} 
+                key={record.id}
                 record={record} 
                 isActive={isActive}
-                onViewDetails={() => alert(`Visualizar detalhes da ficha: ${record.id}`)}
               />
             );
           })}

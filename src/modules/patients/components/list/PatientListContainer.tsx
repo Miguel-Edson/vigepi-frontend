@@ -1,5 +1,7 @@
 "use client";
 
+// s2 te amo!
+
 import { useState, useMemo } from "react";
 import { getColumns } from "./columns"
 import { PatientTable } from "@/modules/patients/types/patient"; 
@@ -69,7 +71,6 @@ export function PatientListContainer() {
     const safeRecords = records || [];
 
     return patients.map((patient) => {
-      // Corrigido o 'any' por uma checagem de tipo explícita e segura
       const belongsToPatient = (r: (typeof safeRecords)[number]) =>
         (r.patient && r.patient.id === patient.id) || 
         ("pacienteId" in r && (r as { pacienteId?: string }).pacienteId === patient.id);
@@ -107,7 +108,7 @@ export function PatientListContainer() {
         return {
           id: patient.id,
           nome: patient.nome,
-          cpf: patient.cpf || "", // <-- Garantindo que seja string
+          cpf: patient.cpf || "",
           ultimaAtt,
           sinam: patientRecord.numSinan || "Sem Nº SINAN", 
           unidade: patientRecord.codeUnidadeSaude || "Não informada",
@@ -123,37 +124,7 @@ export function PatientListContainer() {
         return {
           id: patient.id,
           nome: patient.nome,
-          cpf: patient.cpf || "", // <-- Garantindo que seja string
-          ultimaAtt,
-          sinam: "Aguardando Ficha", 
-          unidade: "Pendente",
-          bairro: patient.bairro || "Não informado", 
-          tipoFicha: "Nenhuma ficha criada",
-          status: "sem-ficha",
-          gestante: patient.gestante === Gestante.SIM
-        };
-      }
-
-        return {
-          id: patient.id,
-          nome: patient.nome,
-          cpf: patient.cpf,
-          ultimaAtt,
-          sinam: patientRecord.numSinan || "Sem Nº SINAN", 
-          unidade: patientRecord.codeUnidadeSaude || "Não informada",
-          bairro: patient.bairro || "Não informado", 
-          tipoFicha: patientRecord.agravo || "N/A",
-          status: listStatus.key,
-          statusDetalhe: listStatus.detail,
-          proximaDose: listStatus.nextDose,
-          dpp,
-          gestante: patient.gestante === Gestante.SIM
-        };
-      } else {
-        return {
-          id: patient.id,
-          nome: patient.nome,
-          cpf: patient.cpf,
+          cpf: patient.cpf || "",
           ultimaAtt,
           sinam: "Aguardando Ficha", 
           unidade: "Pendente",
@@ -214,7 +185,6 @@ export function PatientListContainer() {
   }, [filteredPatients, currentPage]);
 
   const handleCreatePatient = async (dadosNovos: NovaFichaForm) => {
-    // Removido o 'ibge' da desestruturação para evitar variável não utilizada
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { ibge: _, ...dadosValidos } = dadosNovos;
 
@@ -224,6 +194,7 @@ export function PatientListContainer() {
       cns: dadosNovos.cns?.replace(/\D/g, ''),
       cep: dadosNovos.cep?.replace(/\D/g, ''),
       telefone: dadosNovos.telefone?.replace(/\D/g, ''),
+      gestante: dadosNovos.gestante ?? Gestante.NAO, // <-- Garante que nunca vai undefined
     };
 
     await patientService.create(dadosTratados);
